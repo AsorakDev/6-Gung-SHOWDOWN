@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cp8iraqe766q5"]
+
+[ext_resource type="Script" uid="uid://brtwouu4kvfqk" path="res://Player/player.gd" id="1_l8h54"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ntmi"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_btcbx"]
+radius = 30.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_l8h54")
+max_gravity = 1600.0
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4ntmi")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_btcbx")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]

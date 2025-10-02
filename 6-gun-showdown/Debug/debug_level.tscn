@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2jhcgfm1mq80"]
+
+[ext_resource type="PackedScene" uid="uid://cp8iraqe766q5" path="res://Player/player.tscn" id="1_pltbp"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pltbp"]
+b = Vector2(0, 1080)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_rv03v"]
+a = Vector2(1920, 0)
+
+[node name="DebugLevel" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_pltbp")]
+position = Vector2(120, 120)
+
+[node name="Level" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level"]
+shape = SubResource("SegmentShape2D_pltbp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Level"]
+position = Vector2(1920, 0)
+shape = SubResource("SegmentShape2D_pltbp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Level"]
+shape = SubResource("SegmentShape2D_rv03v")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Level"]
+position = Vector2(0, 1080)
+shape = SubResource("SegmentShape2D_rv03v")
